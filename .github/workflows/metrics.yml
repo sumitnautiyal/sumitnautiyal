@@ -16,7 +16,10 @@ jobs:
 
           user: sumitnautiyal
           template: classic
-          base: ""
+          base: header, activity, community, repositories, metadata
+          # Fetch repositories 25 at a time. With the default of 100, GitHub's
+          # API times out (HTTP 502), so languages and repository counts were empty.
+          repositories_batch: 25
           config_timezone: America/New_York
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
